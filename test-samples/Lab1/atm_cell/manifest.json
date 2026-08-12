@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-07-23T14:54:32.778Z",
+  "notes": [
+    "裸 ATM Cell 无官方 LINKTYPE：上传时选择「ATM Cell（UNI/NNI）」",
+    "SunATM 有官方 LINKTYPE_SUNATM=123，自动识别",
+    "标准：ITU-T I.361 / I.432.1 / I.363.5；LINKTYPE_SUNATM（tcpdump.org）"
+  ],
+  "samples": [
+    {
+      "file": "atm_cell_uni.pcap",
+      "linkType": 0,
+      "forceLinkKind": "atm-cell-uni",
+      "cells": 2
+    },
+    {
+      "file": "atm_cell_nni.pcap",
+      "linkType": 0,
+      "forceLinkKind": "atm-cell-nni",
+      "cells": 2
+    },
+    {
+      "file": "sunatm_llc.pcap",
+      "linkType": 123,
+      "linkKind": "sunatm"
+    },
+    {
+      "file": "sunatm_raw_aal5.pcap",
+      "linkType": 123,
+      "linkKind": "sunatm"
+    }
+  ]
+}

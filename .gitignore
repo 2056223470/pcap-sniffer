@@ -1,0 +1,41 @@
+# 依赖与构建产物
+node_modules/
+dist/
+demo/dist/
+demo/node_modules/
+*.zip
+release/
+
+# 根目录临时样本
+pseudo-0123.pcap
+
+# TypeScript / 工具缓存
+*.tsbuildinfo
+coverage/
+.cache/
+
+# 环境变量与密钥（切勿提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# BER 大体积线流（本地 npm run generate-ber-ppp-test-data 生成）
+test-samples/**/wires.bin
+test-samples/**/wires.wirebin
+demo/public/**/wires.bin
+demo/public/**/wires.wirebin
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+.tmp/

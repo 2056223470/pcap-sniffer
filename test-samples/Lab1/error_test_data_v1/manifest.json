@@ -1,0 +1,425 @@
+{
+  "version": "v1",
+  "name": "error_test_data_v1",
+  "generatedAt": "2026-07-15T19:34:24.885Z",
+  "file": "error_test_data_v1.pcapng",
+  "totalPackets": 12,
+  "pseudoProtocol": {
+    "magicHex": "0123",
+    "headerBytes": 7,
+    "byteOrder": "big-endian",
+    "lengthOffset": 5,
+    "lengthWidth": 2,
+    "flags": {
+      "START": "0x01",
+      "MID": "0x02",
+      "END": "0x04",
+      "COMPLETE": "0x08"
+    }
+  },
+  "escapeProtocol": {
+    "linkType": "PPP (DLT_PPP)",
+    "escapeByte": "0x7D",
+    "validTargets": {
+      "0x5E": "decode 0x7E",
+      "0x5D": "decode 0x7D"
+    }
+  },
+  "detectionNotes": {
+    "fcs_error": "是 — capture 含 FCS 时 L2_FCS_INVALID；对照组应无 fault（需解析到数据链路层并开启 FCS 校验）",
+    "ppp_framing": "是 — DLT_PPP_SERIAL 上主校验路径报告 HDLC_FLAG_*/HDLC_ESCAPE_INVALID/HDLC_FRAME_LENGTH_INVALID；定界失败后不再下钻 L3"
+  },
+  "designRules": {
+    "totalPackets": 12,
+    "oneFaultPerPacket": "PPP 定界各包语义独立；FCS 为对照/异常成对",
+    "controlPairs": "PPP 定界四类 + FCS 双链路",
+    "distribution": "ppp_framing 8 + fcs_error 4",
+    "pppPacketCount": 2,
+    "minWireBytes": 64,
+    "paddingNote": "所有 record 的 wireLen 与 capture 均 ≥64B；以太网/PPP 在 L4/信息域内填充（非帧尾 padding），避免物理层 FRAME_TOO_SHORT 与 L4 长度误判"
+  },
+  "controlPairs": [
+    {
+      "category": "fcs_error",
+      "control": "fcs_eth_control_valid",
+      "error": "fcs_eth_error_invalid",
+      "expectedFaultOnError": [
+        "L2_FCS_INVALID"
+      ]
+    },
+    {
+      "category": "fcs_error",
+      "control": "fcs_ppp_control_valid",
+      "error": "fcs_ppp_error_invalid",
+      "expectedFaultOnError": [
+        "L2_FCS_INVALID"
+      ]
+    },
+    {
+      "category": "ppp_framing",
+      "control": "ppp_hdlc_flag_control",
+      "error": "ppp_hdlc_missing_start",
+      "expectedFaultOnError": [
+        "HDLC_FLAG_MISSING_START"
+      ]
+    },
+    {
+      "category": "ppp_framing",
+      "control": "ppp_hdlc_end_control",
+      "error": "ppp_hdlc_bad_end_flag",
+      "expectedFaultOnError": [
+        "HDLC_FLAG_BAD_END"
+      ]
+    },
+    {
+      "category": "ppp_framing",
+      "control": "ppp_hdlc_escape_control",
+      "error": "ppp_hdlc_invalid_escape",
+      "expectedFaultOnError": [
+        "HDLC_ESCAPE_INVALID"
+      ]
+    },
+    {
+      "category": "ppp_framing",
+      "control": "ppp_hdlc_len_control",
+      "error": "ppp_hdlc_frame_too_short",
+      "expectedFaultOnError": [
+        "HDLC_FRAME_LENGTH_INVALID"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "category": "ppp_framing",
+      "label": "PPP/HDLC 定界练习",
+      "count": 8,
+      "samples": [
+        {
+          "expectedFaultCodes": [],
+          "id": "ppp_hdlc_flag_control",
+          "category": "ppp_framing",
+          "role": "control",
+          "label": "【对照】PPP 定界 · 标志完整",
+          "description": "HDLC 线流含 leading/trailing 0x7E，定界应成功",
+          "projectDetectable": "no",
+          "pppFramingDefect": "none"
+        },
+        {
+          "expectedFaultCodes": [
+            "HDLC_FLAG_MISSING_START"
+          ],
+          "id": "ppp_hdlc_missing_start",
+          "category": "ppp_framing",
+          "role": "error",
+          "controlRef": "ppp_hdlc_flag_control",
+          "label": "PPP 定界 · 帧起始标志丢失",
+          "description": "练习线流缺少 leading 0x7E",
+          "projectDetectable": "yes",
+          "pppFramingDefect": "missing_start_flag"
+        },
+        {
+          "expectedFaultCodes": [],
+          "id": "ppp_hdlc_end_control",
+          "category": "ppp_framing",
+          "role": "control",
+          "label": "【对照】PPP 定界 · 结束标志正确",
+          "description": "HDLC 线流以 0x7E 正常闭合",
+          "projectDetectable": "no",
+          "pppFramingDefect": "none"
+        },
+        {
+          "expectedFaultCodes": [
+            "HDLC_FLAG_BAD_END"
+          ],
+          "id": "ppp_hdlc_bad_end_flag",
+          "category": "ppp_framing",
+          "role": "error",
+          "controlRef": "ppp_hdlc_end_control",
+          "label": "PPP 定界 · 帧结束标志错误",
+          "description": "练习线流结束字节为 0x7F 而非 0x7E",
+          "projectDetectable": "yes",
+          "pppFramingDefect": "bad_end_flag"
+        },
+        {
+          "expectedFaultCodes": [],
+          "id": "ppp_hdlc_escape_control",
+          "category": "ppp_framing",
+          "role": "control",
+          "label": "【对照】PPP 定界 · 转义合法",
+          "description": "线流经 RFC1662 转义封装后无非法 0x7D 对，定界应成功",
+          "projectDetectable": "no",
+          "pppFramingDefect": "none"
+        },
+        {
+          "expectedFaultCodes": [
+            "HDLC_ESCAPE_INVALID"
+          ],
+          "id": "ppp_hdlc_invalid_escape",
+          "category": "ppp_framing",
+          "role": "error",
+          "controlRef": "ppp_hdlc_escape_control",
+          "label": "PPP 定界 · 转义序列不完整",
+          "description": "练习线流含非法 0x7D 0x00 转义对",
+          "projectDetectable": "yes",
+          "pppFramingDefect": "invalid_escape_pair"
+        },
+        {
+          "expectedFaultCodes": [],
+          "id": "ppp_hdlc_len_control",
+          "category": "ppp_framing",
+          "role": "control",
+          "label": "【对照】PPP 定界 · 帧长合法",
+          "description": "定界后帧体长度在 4–1506 字节范围内",
+          "projectDetectable": "no",
+          "pppFramingDefect": "none"
+        },
+        {
+          "expectedFaultCodes": [
+            "HDLC_FRAME_LENGTH_INVALID"
+          ],
+          "id": "ppp_hdlc_frame_too_short",
+          "category": "ppp_framing",
+          "role": "error",
+          "controlRef": "ppp_hdlc_len_control",
+          "label": "PPP 定界 · 帧长度超出范围",
+          "description": "练习线流定界后帧体仅 2 字节，低于 PPP 下限 4 字节",
+          "projectDetectable": "yes",
+          "pppFramingDefect": "frame_too_short"
+        }
+      ]
+    },
+    {
+      "category": "fcs_error",
+      "label": "帧校验序列(FCS)",
+      "count": 4,
+      "samples": [
+        {
+          "expectedFaultCodes": [],
+          "id": "fcs_eth_control_valid",
+          "category": "fcs_error",
+          "role": "control",
+          "label": "【对照】以太网 FCS 正确",
+          "description": "capture 含 4B CRC32 FCS，wireLen=capLen，校验应通过",
+          "projectDetectable": "yes"
+        },
+        {
+          "expectedFaultCodes": [
+            "L2_FCS_INVALID"
+          ],
+          "id": "fcs_eth_error_invalid",
+          "category": "fcs_error",
+          "role": "error",
+          "controlRef": "fcs_eth_control_valid",
+          "label": "FCS 错误 · 以太网 CRC32 损坏",
+          "description": "与对照帧相同帧体，末字节 FCS 异或 0xFF",
+          "projectDetectable": "yes"
+        },
+        {
+          "expectedFaultCodes": [],
+          "id": "fcs_ppp_control_valid",
+          "category": "fcs_error",
+          "role": "control",
+          "label": "【对照】PPP FCS 正确",
+          "description": "capture 含 2B CRC16 FCS，wireLen=capLen，校验应通过",
+          "projectDetectable": "yes"
+        },
+        {
+          "expectedFaultCodes": [
+            "L2_FCS_INVALID"
+          ],
+          "id": "fcs_ppp_error_invalid",
+          "category": "fcs_error",
+          "role": "error",
+          "controlRef": "fcs_ppp_control_valid",
+          "label": "FCS 错误 · PPP CRC16 损坏",
+          "description": "与对照帧相同帧体，末字节 FCS 异或 0xFF",
+          "projectDetectable": "yes"
+        }
+      ]
+    }
+  ],
+  "packets": [
+    {
+      "index": 0,
+      "iface": 2,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [],
+      "id": "ppp_hdlc_flag_control",
+      "category": "ppp_framing",
+      "role": "control",
+      "label": "【对照】PPP 定界 · 标志完整",
+      "description": "HDLC 线流含 leading/trailing 0x7E，定界应成功",
+      "projectDetectable": "no",
+      "pppFramingDefect": "none"
+    },
+    {
+      "index": 1,
+      "iface": 2,
+      "frameBytes": 545,
+      "wireLength": 545,
+      "expectedFaultCodes": [
+        "HDLC_FLAG_MISSING_START"
+      ],
+      "id": "ppp_hdlc_missing_start",
+      "category": "ppp_framing",
+      "role": "error",
+      "controlRef": "ppp_hdlc_flag_control",
+      "label": "PPP 定界 · 帧起始标志丢失",
+      "description": "练习线流缺少 leading 0x7E",
+      "projectDetectable": "yes",
+      "pppFramingDefect": "missing_start_flag"
+    },
+    {
+      "index": 2,
+      "iface": 2,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [],
+      "id": "ppp_hdlc_end_control",
+      "category": "ppp_framing",
+      "role": "control",
+      "label": "【对照】PPP 定界 · 结束标志正确",
+      "description": "HDLC 线流以 0x7E 正常闭合",
+      "projectDetectable": "no",
+      "pppFramingDefect": "none"
+    },
+    {
+      "index": 3,
+      "iface": 2,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [
+        "HDLC_FLAG_BAD_END"
+      ],
+      "id": "ppp_hdlc_bad_end_flag",
+      "category": "ppp_framing",
+      "role": "error",
+      "controlRef": "ppp_hdlc_end_control",
+      "label": "PPP 定界 · 帧结束标志错误",
+      "description": "练习线流结束字节为 0x7F 而非 0x7E",
+      "projectDetectable": "yes",
+      "pppFramingDefect": "bad_end_flag"
+    },
+    {
+      "index": 4,
+      "iface": 2,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [],
+      "id": "ppp_hdlc_escape_control",
+      "category": "ppp_framing",
+      "role": "control",
+      "label": "【对照】PPP 定界 · 转义合法",
+      "description": "线流经 RFC1662 转义封装后无非法 0x7D 对，定界应成功",
+      "projectDetectable": "no",
+      "pppFramingDefect": "none"
+    },
+    {
+      "index": 5,
+      "iface": 2,
+      "frameBytes": 548,
+      "wireLength": 548,
+      "expectedFaultCodes": [
+        "HDLC_ESCAPE_INVALID"
+      ],
+      "id": "ppp_hdlc_invalid_escape",
+      "category": "ppp_framing",
+      "role": "error",
+      "controlRef": "ppp_hdlc_escape_control",
+      "label": "PPP 定界 · 转义序列不完整",
+      "description": "练习线流含非法 0x7D 0x00 转义对",
+      "projectDetectable": "yes",
+      "pppFramingDefect": "invalid_escape_pair"
+    },
+    {
+      "index": 6,
+      "iface": 2,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [],
+      "id": "ppp_hdlc_len_control",
+      "category": "ppp_framing",
+      "role": "control",
+      "label": "【对照】PPP 定界 · 帧长合法",
+      "description": "定界后帧体长度在 4–1506 字节范围内",
+      "projectDetectable": "no",
+      "pppFramingDefect": "none"
+    },
+    {
+      "index": 7,
+      "iface": 2,
+      "frameBytes": 64,
+      "wireLength": 64,
+      "expectedFaultCodes": [
+        "HDLC_FRAME_LENGTH_INVALID"
+      ],
+      "id": "ppp_hdlc_frame_too_short",
+      "category": "ppp_framing",
+      "role": "error",
+      "controlRef": "ppp_hdlc_len_control",
+      "label": "PPP 定界 · 帧长度超出范围",
+      "description": "练习线流定界后帧体仅 2 字节，低于 PPP 下限 4 字节",
+      "projectDetectable": "yes",
+      "pppFramingDefect": "frame_too_short"
+    },
+    {
+      "index": 8,
+      "iface": 0,
+      "frameBytes": 558,
+      "wireLength": 558,
+      "expectedFaultCodes": [],
+      "id": "fcs_eth_control_valid",
+      "category": "fcs_error",
+      "role": "control",
+      "label": "【对照】以太网 FCS 正确",
+      "description": "capture 含 4B CRC32 FCS，wireLen=capLen，校验应通过",
+      "projectDetectable": "yes"
+    },
+    {
+      "index": 9,
+      "iface": 0,
+      "frameBytes": 558,
+      "wireLength": 558,
+      "expectedFaultCodes": [
+        "L2_FCS_INVALID"
+      ],
+      "id": "fcs_eth_error_invalid",
+      "category": "fcs_error",
+      "role": "error",
+      "controlRef": "fcs_eth_control_valid",
+      "label": "FCS 错误 · 以太网 CRC32 损坏",
+      "description": "与对照帧相同帧体，末字节 FCS 异或 0xFF",
+      "projectDetectable": "yes"
+    },
+    {
+      "index": 10,
+      "iface": 1,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [],
+      "id": "fcs_ppp_control_valid",
+      "category": "fcs_error",
+      "role": "control",
+      "label": "【对照】PPP FCS 正确",
+      "description": "capture 含 2B CRC16 FCS，wireLen=capLen，校验应通过",
+      "projectDetectable": "yes"
+    },
+    {
+      "index": 11,
+      "iface": 1,
+      "frameBytes": 546,
+      "wireLength": 546,
+      "expectedFaultCodes": [
+        "L2_FCS_INVALID"
+      ],
+      "id": "fcs_ppp_error_invalid",
+      "category": "fcs_error",
+      "role": "error",
+      "controlRef": "fcs_ppp_control_valid",
+      "label": "FCS 错误 · PPP CRC16 损坏",
+      "description": "与对照帧相同帧体，末字节 FCS 异或 0xFF",
+      "projectDetectable": "yes"
+    }
+  ]
+}

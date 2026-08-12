@@ -1,0 +1,43 @@
+{
+  "name": "pcap-analyzer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PCAP 分析器（Vue + 自包含解析逻辑）",
+  "scripts": {
+    "dev": "npm run dev --prefix demo",
+    "build": "npm run build --prefix demo",
+    "preview": "npm run preview --prefix demo",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "generate-pcap": "npx tsx scripts/generate-comprehensive-pcap.ts",
+    "generate-basic-link-frames": "npx tsx scripts/generate-basic-link-frames.ts",
+    "generate-hdlc-dvb-gse-pcap": "npx tsx scripts/generate-hdlc-dvb-gse-pcap.ts",
+    "generate-atm-link-pcap": "npx tsx scripts/generate-atm-link-pcap.ts",
+    "generate-fddi-link-pcap": "npx tsx scripts/generate-fddi-link-pcap.ts",
+    "generate-atm-cell-pcap": "npx tsx scripts/generate-atm-cell-pcap.ts",
+    "generate-ip-over-sle-pcap": "npx tsx scripts/generate-ip-over-sle-pcap.ts",
+    "generate-error-test-data-v1": "npx tsx scripts/generate-error-test-data-v1.ts",
+    "generate-assessment-test-data": "npx tsx scripts/generate-assessment-test-data.ts",
+    "generate-ber-ppp-test-data": "npx tsx scripts/generate-ber-ppp-test-data.ts",
+    "generate-ip-normal-pcap": "npx tsx scripts/generate-ip-normal-pcap.ts",
+    "generate-ip-fragment-group-pcap": "npx tsx scripts/generate-ip-fragment-group-pcap.ts",
+    "generate-error-ip-group-pcap": "npx tsx scripts/generate-error-ip-group-pcap.ts",
+    "generate-lab3-transport-pcap": "npx tsx scripts/generate-lab3-transport-pcap.ts",
+    "generate-lab4-application-pcap": "npx tsx scripts/generate-lab4-application-pcap.ts",
+    "generate-lab4-app-layer-repair": "npx tsx scripts/generate-lab4-app-layer-repair.ts",
+    "generate-lab5-desensitization-pcap": "npx tsx scripts/generate-lab5-desensitization-pcap.ts",
+    "generate-error-transport-group-pcap": "npx tsx scripts/generate-error-transport-group-pcap.ts",
+    "generate-malformed-pcap": "npx tsx scripts/generate-malformed-pcap.ts",
+    "generate-all-samples": "npx tsx scripts/generate-all-samples.ts"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.2",
+    "jest": "^30.0.4",
+    "ts-jest": "^29.4.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "vis-network": "^9.1.9"
+  }
+}

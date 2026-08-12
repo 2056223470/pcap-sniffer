@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-07-28T16:35:16.700Z",
+  "description": "Lab1：ISO HDLC 用 LINKTYPE 104 自动识别；DVB-GSE 无官方 LINKTYPE，上传时选「DVB-GSE」",
+  "samples": [
+    {
+      "file": "hdlc_link.pcapng",
+      "linkType": 104,
+      "uploadForceLinkKind": "auto",
+      "packets": [
+        {
+          "index": 0,
+          "name": "ISO HDLC · 站址A · I帧 · 裸 IPv4/UDP（卫星回传口 5001→53）",
+          "expectKind": "hdlc",
+          "expectL3": "ipv4",
+          "frameBytes": 64
+        },
+        {
+          "index": 1,
+          "name": "ISO HDLC · 站址A · UI · NLPID IPv4 + TCP SYN",
+          "expectKind": "hdlc",
+          "expectL3": "ipv4",
+          "frameBytes": 45
+        },
+        {
+          "index": 2,
+          "name": "ISO HDLC · 广播 · I帧 · 裸 IPv4/UDP",
+          "expectKind": "hdlc",
+          "expectL3": "ipv4",
+          "frameBytes": 48
+        },
+        {
+          "index": 3,
+          "name": "ISO HDLC · 前导 0x7E · 站址B · I帧 · 裸 IPv4/TCP PSH|ACK",
+          "expectKind": "hdlc",
+          "expectL3": "ipv4",
+          "frameBytes": 67
+        },
+        {
+          "index": 4,
+          "name": "ISO HDLC · UI · NLPID IPv6 + UDP",
+          "expectKind": "hdlc",
+          "expectL3": "ipv6",
+          "frameBytes": 66
+        }
+      ]
+    },
+    {
+      "file": "dvb_gse.pcap",
+      "linkType": 0,
+      "uploadForceLinkKind": "dvb-gse",
+      "note": "文件头 LINKTYPE=0 仅占位；须在上传下拉选择 DVB-GSE",
+      "packets": [
+        {
+          "index": 0,
+          "name": "GSE 完整 PDU · LT=2(无 Label) · IPv4/UDP",
+          "expectKind": "dvb-gse",
+          "expectL3": "ipv4",
+          "frameBytes": 53
+        },
+        {
+          "index": 1,
+          "name": "GSE 完整 PDU · LT=1(3B Label) · IPv4/UDP",
+          "expectKind": "dvb-gse",
+          "expectL3": "ipv4",
+          "frameBytes": 47
+        },
+        {
+          "index": 2,
+          "name": "GSE 完整 PDU · LT=0(6B Label) · IPv6/UDP",
+          "expectKind": "dvb-gse",
+          "expectL3": "ipv6",
+          "frameBytes": 75
+        },
+        {
+          "index": 3,
+          "name": "GSE 分片 1/4 · Start(S=1,E=0) · FragID=0x7A",
+          "expectKind": "dvb-gse",
+          "expectL3": "ipv4",
+          "frameBytes": 55
+        },
+        {
+          "index": 4,
+          "name": "GSE 分片 2/4 · Middle(S=0,E=0) · FragID=0x7A",
+          "expectKind": "dvb-gse",
+          "expectL3": null,
+          "frameBytes": 50
+        },
+        {
+          "index": 5,
+          "name": "GSE 分片 3/4 · Middle(S=0,E=0) · FragID=0x7A",
+          "expectKind": "dvb-gse",
+          "expectL3": null,
+          "frameBytes": 50
+        },
+        {
+          "index": 6,
+          "name": "GSE 分片 4/4 · End(S=0,E=1) · FragID=0x7A",
+          "expectKind": "dvb-gse",
+          "expectL3": null,
+          "frameBytes": 12
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "ISO HDLC：Address(站址，扩展位 LSB=1) + Control(I/S/U) + 〔NLPID〕+ 信息域 + CRC16 FCS（ISO 3309）；可选前导 0x7E（不含入 FCS）；无 Cisco EtherType 字段",
+    "GSE：完整 PDU 覆盖 LT=0/1/2；分片序列含 FragID + Total Length（ETSI TS 102 606）",
+    "已取消 DLT_USER0=147 项目约定；GSE 仅通过上传 forceLinkKind 识别"
+  ]
+}

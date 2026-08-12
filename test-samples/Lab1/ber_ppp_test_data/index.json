@@ -1,0 +1,42 @@
+{
+  "version": "v1",
+  "description": "误码率 PPP 定界实验 — 四档各 1000 帧，请分别加载子目录内 pcapng",
+  "datasets": [
+    {
+      "id": "ber_0",
+      "berLabel": "0%",
+      "berRate": 0,
+      "dir": "ber_0",
+      "pcap": "ber_0.pcapng",
+      "packets": 1000,
+      "referenceReliability": 1
+    },
+    {
+      "id": "ber_1e_5",
+      "berLabel": "10⁻⁵",
+      "berRate": 0.00001,
+      "dir": "ber_1e_5",
+      "pcap": "ber_1e_5.pcapng",
+      "packets": 1000,
+      "referenceReliability": 0.999
+    },
+    {
+      "id": "ber_1e_4",
+      "berLabel": "10⁻⁴",
+      "berRate": 0.0001,
+      "dir": "ber_1e_4",
+      "pcap": "ber_1e_4.pcapng",
+      "packets": 1000,
+      "referenceReliability": 0.985
+    },
+    {
+      "id": "ber_1e_3",
+      "berLabel": "10⁻³",
+      "berRate": 0.001,
+      "dir": "ber_1e_3",
+      "pcap": "ber_1e_3.pcapng",
+      "packets": 1000,
+      "referenceReliability": 0.87
+    }
+  ]
+}

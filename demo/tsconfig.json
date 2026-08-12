@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "vue": ["./node_modules/vue"],
+      "element-plus": ["./node_modules/element-plus"],
+      "@element-plus/icons-vue": ["./node_modules/@element-plus/icons-vue"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "../env.d.ts",
+    "../PcapAnalyzer.vue",
+    "../components/**/*.vue",
+    "../composables/**/*.ts",
+    "../constants/**/*.ts",
+    "../types/**/*.ts",
+    "../experiments/**/*.ts",
+    "../experiments/**/*.vue"
+  ],
+  "exclude": ["../**/*.test.ts"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

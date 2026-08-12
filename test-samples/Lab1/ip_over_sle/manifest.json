@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-07-23T08:10:25.479Z",
+  "linkType": 0,
+  "uploadForceLinkKind": "ip-over-sle",
+  "standard": "CCSDS 702.1-B / ISO 20206（Encapsulation Packet + IPE，经 SLE 递送）",
+  "note": "官方无统一 LINKTYPE；已取消 USER1=148 约定。上传时选「IP over SLE」强制解析。",
+  "encaps": {
+    "encap-ipe-4": "PVN|EPI|LoL + UserDef/PIE + PacketLength(2) + IPE + IP",
+    "encap-ipe-2": "PVN|EPI|LoL + PacketLength(1) + IPE + IP",
+    "ipe-only": "IPE + IP（下层已剥离）"
+  },
+  "frames": [
+    {
+      "name": "Encap(4B)+IPE · IPv4/UDP",
+      "encaps": "encap-ipe-4",
+      "ipe": 33,
+      "l3": "ipv4",
+      "bytes": 48
+    },
+    {
+      "name": "Encap(4B)+IPE · IPv6/UDP",
+      "encaps": "encap-ipe-4",
+      "ipe": 87,
+      "l3": "ipv6",
+      "bytes": 68
+    },
+    {
+      "name": "Encap(2B)+IPE · IPv4/UDP",
+      "encaps": "encap-ipe-2",
+      "ipe": 33,
+      "l3": "ipv4",
+      "bytes": 46
+    },
+    {
+      "name": "Encap(2B)+IPE · IPv6/UDP",
+      "encaps": "encap-ipe-2",
+      "ipe": 87,
+      "l3": "ipv6",
+      "bytes": 66
+    },
+    {
+      "name": "IPE-only · IPv4/UDP",
+      "encaps": "ipe-only",
+      "ipe": 33,
+      "l3": "ipv4",
+      "bytes": 46
+    },
+    {
+      "name": "IPE-only · IPv6/UDP",
+      "encaps": "ipe-only",
+      "ipe": 87,
+      "l3": "ipv6",
+      "bytes": 66
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+.tool-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.tool-editor-wrap--tall {
+  flex: 1;
+  min-height: 160px;
+}
+
+.tool-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.tool-editor-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #606266;
+}
+
+.tool-code-editor {
+  flex: 1;
+  min-height: 200px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  resize: none;
+  font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #303133;
+  background: #fff;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.tool-code-editor:focus {
+  outline: none;
+  border-color: #409eff;
+  box-shadow: 0 0 0 1px #409eff33;
+}
+
+.tool-code-editor--tall {
+  min-height: 160px;
+  max-height: none;
+}
+
+.tool-panel-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.tool-panel-footer--sticky {
+  margin-top: auto;
+  padding-top: 8px;
+}

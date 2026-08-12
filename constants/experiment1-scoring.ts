@@ -1,0 +1,6 @@
+export {
+  STANDARD_ETH_FRAME_SPEC,
+  STANDARD_PPP_FRAME_SPEC,
+  TASK3_EXPECTED_FILTERED_INDICES,
+  EXPERIMENT1_SCORE_WEIGHTS
+} from '../experiments/experiment1/scoring-constants'

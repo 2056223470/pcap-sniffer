@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-07-23T08:27:53.735Z",
+  "samples": [
+    {
+      "file": "atm_rfc1483.pcap",
+      "linkType": 100,
+      "linkKind": "atm",
+      "frames": [
+        {
+          "name": "LLC/SNAP · IPv4/UDP",
+          "encaps": "llc-snap",
+          "l3": "ipv4",
+          "bytes": 53
+        },
+        {
+          "name": "LLC/SNAP · IPv6/UDP",
+          "encaps": "llc-snap",
+          "l3": "ipv6",
+          "bytes": 73
+        },
+        {
+          "name": "LLC/SNAP · ARP",
+          "encaps": "llc-snap",
+          "l3": "arp",
+          "bytes": 36
+        },
+        {
+          "name": "LLC/NLPID · IPv4 (NLPID=0xCC)",
+          "encaps": "llc-nlpid",
+          "l3": "ipv4",
+          "bytes": 50
+        },
+        {
+          "name": "VC Multiplexing · IPv4（无 LLC）",
+          "encaps": "vc-mux",
+          "l3": "ipv4",
+          "bytes": 43
+        }
+      ]
+    },
+    {
+      "file": "ip_over_atm_clip.pcap",
+      "linkType": 106,
+      "linkKind": "ip-over-atm",
+      "frames": [
+        {
+          "name": "CLIP · IPv4/UDP",
+          "encaps": "clip",
+          "l3": "ipv4",
+          "bytes": 49
+        },
+        {
+          "name": "CLIP · IPv6/UDP",
+          "encaps": "clip",
+          "l3": "ipv6",
+          "bytes": 69
+        }
+      ]
+    }
+  ]
+}

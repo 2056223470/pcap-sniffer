@@ -1,0 +1,47 @@
+{
+  "file": "sensitive_credentials.pcap",
+  "description": "Lab5 敏感信息脱敏测试 · FTP 登录 + HTTP Basic Auth",
+  "purpose": "验证应用层载荷中账号/密码等敏感明文是否被自动掩码",
+  "generatedAt": "2026-07-15T04:04:46.144Z",
+  "totalPackets": 32,
+  "credentials": {
+    "ftp": {
+      "user": "alice",
+      "pass": "s3cr3t!",
+      "port": 21
+    },
+    "httpBasic": {
+      "user": "alice",
+      "pass": "secret",
+      "authorization": "Basic YWxpY2U6c2VjcmV0",
+      "port": 8080
+    }
+  },
+  "sessions": [
+    {
+      "id": "ftp-login",
+      "label": "FTP 控制通道登录",
+      "protocol": "FTP",
+      "clientPort": 53210,
+      "serverPort": 21,
+      "sensitiveFields": [
+        "USER alice",
+        "PASS s3cr3t!"
+      ]
+    },
+    {
+      "id": "http-basic-auth",
+      "label": "HTTP Basic Auth 请求",
+      "protocol": "HTTP",
+      "clientPort": 53220,
+      "serverPort": 8080,
+      "sensitiveFields": [
+        "Authorization: Basic YWxpY2U6c2VjcmV0"
+      ]
+    }
+  ],
+  "expectedDesensitization": {
+    "collapsePanel": "应用层详情显示「脱敏预览」提示，USER/PASS/Authorization 值替换为 ******",
+    "hexPreview": "敏感字节在 Hex 预览中显示为 2a (*)"
+  }
+}
